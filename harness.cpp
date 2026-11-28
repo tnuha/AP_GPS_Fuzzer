@@ -10,6 +10,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <iostream>
 
 #include "AP_GPS/AP_GPS.h"
 #include "AP_GPS/AP_GPS_NMEA.h"
