@@ -9,7 +9,7 @@ if [ ! -d ./ardupilot ]; then
     git@github.com:ArduPilot/ardupilot.git
 
   cd ardupilot
-  git apply ../NMEA.patch
+  git apply ../ardupilot.patch
   if [[ $? != 0 ]]; then
     echo "patch failed, revisit"
     exit -1

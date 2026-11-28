@@ -45,6 +45,9 @@ extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t len) {
   AP_GPS::GPS_State state{};
   AP_GPS_NMEA nmea(gps, params, state, &uart);
 
+  for (size_t i = 0; i < len; i++)
+    nmea._decode(data[i]);
+
   return 0;
 }
 
