@@ -17,10 +17,11 @@ if [ ! -d ./ardupilot ]; then
 
   ./waf configure --board sitl
   ./waf copter
+
   cd -
 fi
 
-afl-clang-fast \
+afl-clang-fast++ \
   -I ./ardupilot/libraries -I ./ardupilot/build/sitl \
   -I ./ardupilot/build/sitl/libraries/GCS_MAVLink/ \
   ./harness.cpp -o harness
