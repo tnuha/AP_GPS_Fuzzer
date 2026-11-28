@@ -22,7 +22,11 @@ if [ ! -d ./ardupilot ]; then
 fi
 
 afl-clang-fast++ \
+  -fsanitize=fuzzer \
+  -Wl,--wrap=malloc \
   -I ./ardupilot/libraries -I ./ardupilot/build/sitl \
   -I ./ardupilot/build/sitl/libraries/GCS_MAVLink/ \
+  ./ardupilot/build/sitl/**/*.o \
+  ./ardupilot/build/sitl/**/*.a \
   ./harness.cpp -o harness
 
